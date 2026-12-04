@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E8B57">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ごちそうさま">
+<title>ごちそうさまポイント 動物バージョン</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#F3FAF4;--card:#FFFFFF;--ink:#1F3B2D;--sub:#4F6A5B;--line:#CFE5D6;--green:#2E8B57;--sun:#F5B83D;--coral:#D9482B;--sky:#CFEAFB;--grass:#8FD18B;--onbtn:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10201A;--card:#1A2F26;--ink:#EAF6EE;--sub:#A9C4B5;--line:#2D4A3C;--green:#4FC083;--sky:#2B4A63;--grass:#3E7A4A}}
+:root[data-theme="dark"]{--bg:#10201A;--card:#1A2F26;--ink:#EAF6EE;--sub:#A9C4B5;--line:#2D4A3C;--green:#4FC083;--sky:#2B4A63;--grass:#3E7A4A}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Meiryo",sans-serif;font-weight:500;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:12px 14px 96px}
+h1{font-size:20px;font-weight:900;margin:4px 0 10px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pt{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:900;font-size:20px;white-space:nowrap}
+.pt small{font-size:13px;font-weight:700;color:var(--sub)}
+.prog{flex:1}
+.prog div{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .5s}
+.prog p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.scene{position:relative;height:400px;border-radius:22px;overflow:hidden;background:linear-gradient(var(--sky) 0 38%,var(--grass) 38% 100%);border:2px solid var(--line)}
+.sun{position:absolute;right:18px;top:14px;font-size:44px}
+.hill{position:absolute;left:-10%;right:-10%;top:30%;height:60px;background:var(--grass);border-radius:50%}
+.ground{position:absolute;left:0;right:0;top:40%;bottom:0;padding:6px 8px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:0 2px}
+.ground span{font-size:36px;line-height:1.15;display:inline-block}
+.ground span.new{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+.empty{position:absolute;inset:48% 20px auto;text-align:center;color:var(--ink);font-weight:700}
+.count{margin:8px 2px;font-weight:700;color:var(--sub)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:900;border:0;border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--onbtn);background:var(--green);min-height:48px;flex:1}
+button.alt{background:var(--sun);color:#3A2A00}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.card h2{font-size:16px;margin:0 0 6px}
+video{width:100%;border-radius:14px;background:#000;max-height:280px}
+input{font:inherit;width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
+.msg{min-height:26px;margin:10px 2px;font-weight:700}
+.msg.ok{color:var(--green)}.msg.ng{color:var(--coral)}
+.meals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.meals button{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.meals button[aria-pressed="true"]{background:var(--green);color:var(--onbtn);border-color:var(--green)}
+#qr{background:#fff;padding:12px;border-radius:14px;width:max-content;margin:10px auto}
+#qr svg,#qr img{display:block;width:200px;height:200px}
+code{word-break:break-all;font-size:13px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border-radius:0;background:transparent;color:var(--sub);padding:14px 8px}
+nav button[aria-current="page"]{color:var(--green);box-shadow:inset 0 -4px 0 var(--green)}
+.chips{display:flex;gap:6px;margin-bottom:8px}
+.chips button{padding:8px 2px;font-size:13px;min-height:40px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px}
+.chips button[aria-pressed="true"]{background:var(--green);color:var(--onbtn);border-color:var(--green)}
+.scene.s1{background:linear-gradient(#E3F4FF 0 38%,#9ADB8C 38% 100%)}
+.scene.s2{background:linear-gradient(#8ED6F0 0 14%,#3AA6D8 14% 86%,#D9C27A 86% 100%)}
+.scene.s2 .sun,.scene.s2 .hill,.scene.s3 .hill,.scene.s3 .ground,.scene.s3 .sun{display:none}
+.scene.s2 .ground{top:16%}
+.scene.s3{background:linear-gradient(#9AD3F5 0 45%,#8FD18B 45% 100%)}
+.dn{position:absolute;inset:0;display:none}.scene.s3 .dn{display:block}
+.sl{position:absolute;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s}
+.sl.on{opacity:1;transform:none}
+.tb{left:6%;right:6%;top:52%;bottom:6px}
+.tt{position:relative;height:130px;background:#8B5E3C;border-radius:16px}
+.tt .sl{left:0;right:0;text-align:center}
+.pl{top:4px;font-size:26px}.cu{top:40px;font-size:24px}.fk{top:78px;font-size:24px}
+.tt .dh{left:auto;right:12px;top:30px;font-size:44px}
+.ch{left:0;right:0;top:136px;display:flex;justify-content:space-around;font-size:34px}
+.tt,.ch,.tb{transition:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.sl{transition:none}.ground span.new{animation:none}.prog i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="kids">
+  <h1 id="title">ごちそうさまポイント</h1>
+  <div class="chips" id="chips"></div>
+  <div class="bar">
+    <div class="pt" aria-live="polite"><span id="bal">0</span> <small>pt</small></div>
+    <div class="prog"><div><i id="pbar"></i></div><p id="ptxt"></p></div>
+  </div>
+  <div class="scene" role="img" aria-label="なかまがふえていく画面">
+    <div class="sun" id="sun">☀️</div><div class="hill"></div>
+    <div class="ground" id="ground"></div>
+    <div class="empty" id="empty">ポイントをためて<br>なかまをよぼう！</div>
+    <div class="dn">
+      <div class="sl" style="left:14px;top:12px;font-size:44px">☀️</div>
+      <div class="sl" style="right:18px;top:14px;font-size:48px">☁️</div>
+      <div class="sl" style="left:34%;top:26%;font-size:60px">🏞️</div>
+      <div class="sl" style="left:10px;top:36%;font-size:52px">🧒</div>
+      <div class="sl tb"><div class="tt"><div class="sl pl">🍽️🍽️🍽️🍽️</div><div class="sl cu">🥛🥛🥛🥛</div><div class="sl fk">🍴🍴🍴🍴</div><div class="sl dh">🍔</div></div><div class="sl ch">🪑🪑🪑🪑</div></div>
+    </div>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="row">
+    <button id="scanBtn">📷 QRをよみとる</button>
+    <button id="swapBtn" class="alt">3ptでなかまとこうかん</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="card" id="scanCard" hidden>
+    <h2>QRをカメラにうつしてね</h2>
+    <video id="vid" playsinline muted></video>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--sub)">カメラがつかえないときは、コードをうちこんでね。</p>
+    <input id="codeIn" placeholder="GCP1-……" autocomplete="off" aria-label="QRのコード">
+    <div class="row"><button id="codeBtn">このコードをつかう</button><button id="stopBtn" class="ghost">とじる</button></div>
+  </div>
+</section>
+
+<section id="adult" hidden>
+  <h1>おとなの画面（QRを出す）</h1>
+  <p>お子さんが残さず食べたら、食事の種類を選んでQRを見せてください。QRはきょう・その食事だけ使えます。</p>
+  <div class="meals" id="meals"></div>
+  <div class="card" id="qrCard" hidden>
+    <h2 id="qrTitle"></h2>
+    <div id="qr"></div>
+    <p><code id="qrText"></code></p>
+    <button id="selfBtn" class="ghost">この端末でためしによみとる</button>
+  </div>
+  <div class="card"><h2>データ</h2>
+    <p style="margin:0 0 8px;font-size:14px;color:var(--sub)">ポイントとなかまは、この端末の中だけに保存されます。</p>
+    <button id="resetBtn" class="ghost">はじめからやりなおす</button></div>
+</section>
+</main>
+<nav><button id="tabK" aria-current="page">こども</button><button id="tabA">おとな</button></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const AN=['🐘','🐇','🦁','🐷','🐮','🐻','🐧','🦌','🐒','🐸','🐶','🐱','🐴','🦒','🦓','🐑','🐔','🦊','🐼','🐨','🐯','🦘','🐿️','🦔','🦆','🐢','🦉','🦛','🦏'];
+const PL=['🌱','🌷','🥕','🍅','🌻','🌲','🌳','🌸','🌽','🥦','🍆','🥔','🍓','🍉','🌵','🌿','🍀','🌼','🌹','🌺','🍄','🌴','🎋','🍁','🥬','🧅','🍎','🌾','🍇'];
+const SE=['🐟','🐠','🐡','🐬','🐳','🐋','🦈','🐙','🦑','🦐','🦞','🦀','🐚','🦪','🪸','🪼','🌿','🦭','🦦','🐢','🐊','🐧','🦆','🦢','🦩','🐸','🫧','🌊','🐌'];
+const ST=[{n:'どうぶつ',it:AN,max:90,sun:'☀️'},{n:'しょくぶつ',it:PL,max:90,sun:'🏔️'},{n:'うみ',it:SE,max:90,sun:''},{n:'しょくたく',max:30,sun:''}];
+const DNL=['ひと','たいよう','みずうみ','くも','テーブル','いす（4きゃく）','おさら（4まい）','コップ（4こ）','フォーク（4ほん）','りょうり'];
+const MEALS={b:'朝食',l:'給食',o:'お弁当',d:'夕飯'};
+const KEY='gochisou-v2';
+const $=id=>document.getElementById(id);
+let mem=null;
+const fresh=()=>({bal:0,stage:0,view:0,lists:[[],[],[],[]],done:{}});
+function load(){try{const v=localStorage.getItem(KEY);if(v)return JSON.parse(v)}catch(e){}return mem||fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}mem=S}
+let S=load();
+const today=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const need=i=>i<3?30:10;
+const cleared=i=>S.lists[i].length>=need(i);
+let newest=-1;
+function say(t,ok){const m=$('msg');m.textContent=t;m.className='msg '+(ok?'ok':'ng')}
+
+function render(){
+  const v=S.view,st=ST[v],isCur=v===S.stage;
+  $('title').textContent='ごちそうさまポイント 〈'+st.n+'バージョン〉';
+  $('chips').innerHTML='';
+  ST.forEach((s,i)=>{const b=document.createElement('button');b.textContent=['①','②','③','④'][i]+s.n+(cleared(i)?'✔':'');
+    b.disabled=i>S.stage;b.setAttribute('aria-pressed',i===v);b.onclick=()=>{S.view=i;newest=-1;save();render()};$('chips').appendChild(b)});
+  document.querySelector('.scene').className='scene s'+v;
+  $('sun').textContent=st.sun;
+  $('bal').textContent=S.bal;
+  const L=S.lists[v],cur=Math.min(st.max,L.length*3+(isCur?S.bal:0));
+  $('pbar').style.width=(cur/st.max*100)+'%';
+  $('ptxt').textContent=cleared(v)?'このバージョンは クリア！':(v===3?'しょくたくかんせいまで':'ひとと こうかんまで')+' あと '+(st.max-cur)+'pt（ぜんぶで'+st.max+'pt）';
+  const g=$('ground');g.innerHTML='';
+  if(v<3)L.forEach((a,i)=>{const s=document.createElement('span');s.textContent=a;s.style.transform='translateY('+((i*37)%9-4)+'px)';if(i===newest)s.className='new';g.appendChild(s)});
+  const order=[...document.querySelectorAll('.dn > .sl, .tb .sl')];
+  const slots=[order[3],order[0],order[2],order[1],order[4],order.find(e=>e.classList.contains('ch')),order.find(e=>e.classList.contains('pl')),order.find(e=>e.classList.contains('cu')),order.find(e=>e.classList.contains('fk')),order.find(e=>e.classList.contains('dh'))];
+  slots.forEach((e,i)=>e&&e.classList.toggle('on',v===3&&i<S.lists[3].length));
+  $('empty').hidden=L.length>0;
+  $('count').textContent=v<3?'あつめた なかま：'+L.length+' / 30':'あつめた もの：'+L.length+' / 10';
+  const b=$('swapBtn');
+  if(cleared(S.stage)){b.textContent=S.stage<3?'つぎのバージョンへ！':'ぜんぶクリア！🎉';b.disabled=S.stage>=3||!isCur}
+  else{b.textContent='3ptでこうかん';b.disabled=S.bal<3||!isCur}
+}
+function swap(){
+  if(cleared(S.stage)){if(S.stage<3){S.stage++;S.view=S.stage;newest=-1;save();render();say(ST[S.stage].n+'バージョン、スタート！',true)}return}
+  if(S.bal<3||S.view!==S.stage)return;
+  S.bal-=3;const L=S.lists[S.stage],n=L.length;
+  let a;
+  if(S.stage<3)a=n<29?ST[S.stage].it[n]:'🧒';else a=DNL[n];
+  L.push(a);newest=L.length-1;save();render();
+  if(cleared(S.stage))say(S.stage<3?ST[S.stage].n+'バージョン クリア！「つぎのバージョンへ」をおしてね。':'ぜんぶそろった！地球の仲間と囲む食卓が かんせい！🎉',true);
+  else say(S.stage<3?a+' がなかまになったよ！':DNL[n]+' をゲット！',true);
+}
+function redeem(raw){
+  const p=String(raw||'').trim().split('-');
+  if(p[0]!=='GCP1'||p.length!==4||!MEALS[p[2]]){say('このQRは使えません。','');return false}
+  if(p[1]!==today()){say('このQRは、きょうの分ではありません。','');return false}
+  const key=p[1]+p[2];
+  if(S.done[key]){say(MEALS[p[2]]+'は、きょうもうポイントをもらったよ。','');return false}
+  if(Object.keys(S.done).filter(k=>k.startsWith(p[1])).length>=3){say('きょうは3ポイントまで。また明日ね！','');return false}
+  S.done[key]=1;S.bal++;save();render();
+  say(MEALS[p[2]]+'のポイント、ゲット！ +1pt',true);return true;
+}
+let stream=null,raf=0;
+async function startScan(){
+  $('scanCard').hidden=false;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('vid');v.srcObject=stream;await v.play();tick()}
+  catch(e){say('カメラが使えません。下にコードをうちこんでね。','')}
+}
+function tick(){
+  const v=$('vid');if(!stream)return;
+  if(v.readyState===v.HAVE_ENOUGH_DATA&&window.jsQR){
+    const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+    const x=c.getContext('2d');x.drawImage(v,0,0);
+    const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+    if(r&&r.data){redeem(r.data);stopScan();return}
+  }
+  raf=requestAnimationFrame(tick);
+}
+function stopScan(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('scanCard').hidden=true}
+let curCode='';
+function makeQR(code){
+  const box=$('qr');
+  if(window.qrcode){const q=qrcode(0,'M');q.addData(code);q.make();box.innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true})}
+  else box.textContent='QR部品を読み込めませんでした。下のコードを使ってください。';
+}
+function pickMeal(k){
+  curCode='GCP1-'+today()+'-'+k+'-'+Math.random().toString(36).slice(2,6);
+  document.querySelectorAll('#meals button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('qrCard').hidden=false;$('qrTitle').textContent=MEALS[k]+'を のこさず食べたよ！';
+  $('qrText').textContent=curCode;makeQR(curCode);
+}
+Object.keys(MEALS).forEach(k=>{const b=document.createElement('button');b.textContent=MEALS[k];b.dataset.k=k;b.setAttribute('aria-pressed','false');b.onclick=()=>pickMeal(k);$('meals').appendChild(b)});
+function show(v){
+  const a=v==='adult';
+  $('kids').hidden=a;$('adult').hidden=!a;
+  $('tabK').setAttribute('aria-current',a?'false':'page');$('tabA').setAttribute('aria-current',a?'page':'false');
+  if(a)stopScan();
+  try{history.replaceState(null,'','#'+(a?'adult':'kids'))}catch(e){}
+}
+$('tabK').onclick=()=>show('kids');$('tabA').onclick=()=>show('adult');
+$('scanBtn').onclick=startScan;$('stopBtn').onclick=stopScan;
+$('codeBtn').onclick=()=>{if(redeem($('codeIn').value)){$('codeIn').value='';stopScan()}};
+$('swapBtn').onclick=swap;
+$('selfBtn').onclick=()=>{show('kids');redeem(curCode)};
+$('resetBtn').onclick=()=>{if(confirm('ポイントとなかまを、ぜんぶ消してやりなおします。')){S=fresh();newest=-1;save();render();say('はじめからスタート！',true)}};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+render();
+if(location.hash==='#adult')show('adult');
+</script>
+</body>
+</html>
